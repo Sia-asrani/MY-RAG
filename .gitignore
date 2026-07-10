@@ -69,6 +69,3 @@ langfuse.db
 notes.md
 struc*.md
 
-#tests
-test_groq.py
-test*.py

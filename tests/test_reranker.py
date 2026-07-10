@@ -32,3 +32,6 @@ for score, chunk in reranked[:5]:
     print(chunk["text"][:300])
 
     print()
+    
+    
+    
