@@ -1,5 +1,5 @@
+"""handles dense retreival"""
 from qdrant_client import QdrantClient
-
 from embeddings.embedder import embed_text
 
 

@@ -1,8 +1,8 @@
 from sentence_transformers import SentenceTransformer
 
-#change to "BAAI/bge-small-en-v1.5", if problem
+#change to "all-MiniLM-L6-v2", if problem
 model = SentenceTransformer(
-    "all-MiniLM-L6-v2",
+    "BAAI/bge-small-en-v1.5",
     device="cpu"
 )
 

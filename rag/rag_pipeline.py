@@ -3,29 +3,7 @@ from reranking.reranker import rerank
 from rag.context_builder import build_context
 from rag.prompt_builder import build_prompt
 from rag.llm_client import generate_answer
-
-
-def should_reject(reranked_results):
-
-    if not reranked_results:
-        return True
-    best_score = reranked_results[0][0]
-    if len(reranked_results) == 1:
-        return best_score < 0
-
-    second_score = reranked_results[1][0]
-
-    score_gap = best_score - second_score
-
-    print("\nBest Rerank Score:", round(best_score, 4))
-    print("Second Rerank Score:", round(second_score, 4))
-    print("Score Gap:", round(score_gap, 4))
-
-    #rejection rule: if everything is similarly bad, we probably don't have a real answer
-    if best_score < -5 and score_gap < 1:
-        return True
-
-    return False
+from rag.confidence import should_reject
 
 
 def ask_handbook(query):
