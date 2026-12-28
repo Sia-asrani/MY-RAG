@@ -4,6 +4,7 @@ from rag.context_builder import build_context
 from rag.prompt_builder import build_prompt
 from rag.llm_client import generate_answer
 from rag.confidence import should_reject
+from rag.query_correction import correct_query
 
 
 def ask_handbook(query):
@@ -11,7 +12,11 @@ def ask_handbook(query):
     print("\n" + "=" * 80)
     print("QUERY:", query)
     print("=" * 80)
-    retrieved = retrieve_qdrant(query, top_k=10)
+    search_query = correct_query(query)
+    if search_query != query:
+        print("Corrected search query:", search_query)
+
+    retrieved = retrieve_qdrant(search_query, top_k=10)
 
     if not retrieved:
         return "I could not find that information in the handbook."
@@ -26,7 +31,7 @@ def ask_handbook(query):
             f"{chunk['subsection']}"
         )
 
-    reranked = rerank(query, retrieved)
+    reranked = rerank(search_query, retrieved)
 
     print("\nTop Reranked Results:")
 
