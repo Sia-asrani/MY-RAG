@@ -2,7 +2,7 @@
 
 A Retrieval-Augmented Generation (RAG) system for answering questions from the Manipal University Jaipur Academic Handbook.
 
-The project implements an end-to-end retrieval pipeline consisting of hierarchy-aware PDF parsing, hybrid chunking, dense retrieval using BGE embeddings and Qdrant, cross-encoder reranking, confidence-based rejection, and LLM-powered answer generation using Groq-hosted Llama 3.3.
+The project implements an end-to-end retrieval pipeline consisting of hierarchy-aware PDF parsing, hybrid chunking, dense retrieval using BGE embeddings and Qdrant, cross-encoder reranking, confidence-based rejection, and LLM-powered answer generation using Groq-hosted GPT-OSS 20B.
 
 ---
 
@@ -18,7 +18,7 @@ The project implements an end-to-end retrieval pipeline consisting of hierarchy-
 - Cross-encoder reranking
 - Confidence-based answer rejection
 - Prompt construction with retrieved context
-- LLM answer generation using Groq-hosted Llama 3.3
+- LLM answer generation using Groq-hosted GPT-OSS 20B
 - Retrieval evaluation using Recall@K and MRR
 
 ---
@@ -59,7 +59,7 @@ The project implements an end-to-end retrieval pipeline consisting of hierarchy-
                   Prompt Construction
                          │
                          ▼
-         Groq (Llama 3.3 70B Versatile)
+         Groq (OpenAI GPT-OSS 20B)
                          │
                          ▼
                       Final Answer
@@ -86,7 +86,7 @@ RAG-MUJ/
 ├── main.py
 ├── requirements.txt
 ├── README.md
-└── .env.example
+└── .env.EXAMPLE
 ```
 
 ---
@@ -167,10 +167,22 @@ pip install -r requirements.txt
 
 ## Environment Variables
 
-Create a `.env` file using `.env.example`.
+Copy `.env.EXAMPLE` to `.env` and replace the placeholder with your Groq API key. Create a key at [console.groq.com/keys](https://console.groq.com/keys). Keep `.env` private; it is ignored by Git.
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.EXAMPLE .env
+```
+
+Linux / macOS:
+
+```bash
+cp .env.EXAMPLE .env
+```
 
 ```
-GROQ_API_KEY=your_api_key_here
+GROQ_API_KEY=your_groq_api_key_here
 ```
 
 ---
@@ -216,7 +228,7 @@ What attendance is required?
 - BAAI/bge-reranker-v2-m3
 - Qdrant
 - Groq API
-- Llama 3.3 70B Versatile
+- OpenAI GPT-OSS 20B (served by Groq)
 
 ---
 

@@ -2,6 +2,7 @@ import os
 
 from dotenv import load_dotenv
 from groq import Groq
+from config import LLM_MODEL, TEMPERATURE
 
 
 load_dotenv()
@@ -15,7 +16,7 @@ def generate_answer(prompt):
 
     response = client.chat.completions.create(
 
-        model="llama-3.3-70b-versatile",
+        model=LLM_MODEL,
 
         messages=[
             {
@@ -24,7 +25,7 @@ def generate_answer(prompt):
             }
         ],
 
-        temperature=0
+        temperature=TEMPERATURE
     )
 
     return response.choices[0].message.content
