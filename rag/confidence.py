@@ -1,3 +1,6 @@
+from rich import print
+
+
 def should_reject(reranked):
 
     if not reranked:
@@ -12,9 +15,11 @@ def should_reject(reranked):
 
     gap = best_score - second_score
 
-    print("\nBest:", round(best_score, 4))
-    print("Second:", round(second_score, 4))
-    print("Gap:", round(gap, 4))
+    print(
+        f"[dim]Confidence check[/dim]  best [cyan]{best_score:.4f}[/cyan]"
+        f" | second [cyan]{second_score:.4f}[/cyan]"
+        f" | gap [cyan]{gap:.4f}[/cyan]"
+    )
 
     # very weak relevance
 
